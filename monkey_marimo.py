@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.6"
+__generated_with = "0.23.8"
 app = marimo.App()
 
 
@@ -26,24 +26,38 @@ def _(m):
 
 
 @app.cell
-def _(mo):
-    import anywidget
+def _():
+    import pathlib
+    js_file = pathlib.Path("/Users/jan-hendrik/projects/jupyter-tldraw/src/tldraw/static/monkey.js")
 
-    p1 = "/Users/jan-hendrik/projects/jupyter-tldraw/src/tldraw/static/monkey.js"
-    p2 = "/Users/jan-hendrik/projects/jupyter-tldraw/src/tldraw/static/monkey.css"
+    css_file = pathlib.Path("/Users/jan-hendrik/projects/jupyter-tldraw/src/tldraw/static/monkey.css")
 
-    class Widget(anywidget.AnyWidget):
-        _esm = str(mo.watch.file(p1))
-        _css = str(mo.watch.file(p2))
-
-
-    w = Widget()
-    w
-    return
+    return css_file, js_file
 
 
 @app.cell
-def _():
+def _(css_file, js_file):
+    import anywidget
+
+    from traitlets import Int, Float
+
+    class Widget(anywidget.AnyWidget):
+
+        width = Int(600).tag(sync=True)
+        height = Int(300).tag(sync=True)
+        x = Float(0).tag(sync=True)
+        y = Float(0).tag(sync=True)
+        _esm = js_file.read_text()
+        _css = css_file.read_text()
+
+    widget = Widget()
+    widget
+    return (widget,)
+
+
+@app.cell
+def _(js_file, widget):
+    widget._esm=js_file.read_text()
     return
 
 
