@@ -6,10 +6,10 @@
 	"dependencies": {
 		"@anywidget/react": "^0.2.2",
 		"@tldraw/tldraw": "^5.1.1",
-		"react": "^19.2.6",
-		"react-dom": "^19.2.6"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"esbuild": "^0.28.0"
+		"esbuild": "^0.28.2"
 	}
 }

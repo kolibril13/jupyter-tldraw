@@ -8,7 +8,7 @@ version = "5.1.1"
 dependencies = [
     "anywidget",
     "ipykernel",
-    "marimo>=0.23.8",
+    "marimo>=0.26.1",
 ]
 description = "Tldraw for Jupyter"
 requires-python = ">=3.13"
@@ -18,7 +18,7 @@ readme = "README.md"
 dev = [
     "watchfiles",
     "jupyterlab",
-    "marimo>=0.23.6",
+    "marimo>=0.26.1",
 ]
 
 [tool.hatch.build]
