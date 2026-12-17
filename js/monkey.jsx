@@ -1,6 +1,7 @@
 import * as React from "react";
 import { createRender, useModelState } from "@anywidget/react";
 import { Tldraw, createShapeId, toRichText } from "@tldraw/tldraw";
+import { licenseKey } from "./license.js";
 import "@tldraw/tldraw/tldraw.css";
 import "./widget.css";
 
@@ -36,9 +37,9 @@ const render = createRender(() => {
   return (
     <div style={{ position: "relative", width, height }}>
       <Tldraw
+        licenseKey={licenseKey}
         autoFocus={false}
         onMount={handleMount}
-        licenseKey="tldraw-2026-07-31/WyJQUVo1VG1jbCIsWyIqIl0sMTYsIjIwMjYtMDctMzEiXQ.CkPyjP0F73725rI7q6mqJHPO1raBBtGrGMD4brtu2PaIXIywy8PRtij6fcPZHLws627nS5OuHc2OPquvffbhog"
       />
     </div>
   );
